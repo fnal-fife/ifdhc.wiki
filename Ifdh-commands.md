@@ -12,7 +12,7 @@ See \[\[Environment Variable Reference\]\]
 
 -   **ifdh** **cp** *args*
 
-general file copy using cpn locks dd, gridftp, or srmcp\
+general file copy using dd, gfal-copy or xrdcp\
 supports:
 
 \*
@@ -23,18 +23,12 @@ supports:
 `cp -D src1 src2 destdir1 [&#39;;&#39; src3 src4 destdir2 [&#39;;&#39;...]]  -- copies to dest. directory `\
 \*
 `cp -f file_with_src_space_dest_lines                        -- copies to a list file `\
-\* any of the above can take ---force={cpn,gridftp,srmcp,rootd,http}\
+\* any of the above can take ---force={srm,rootd,http}\
 \* any of the file/dest arguments can be URIs
 
 Users might consider utilizing these environment variables to control
 the response of "ifdh cp" commands:
 
-\* `export IFDH_GRIDFTP_EXTRA="-st N"` which sets the stall timeout at N
-seconds IFDH_XROOTD_EXTRA\
-\* `export IFDH_CP_MAXRETRIES=N`, we find 2 is usually a good number\
-\* note that IFDH_GRIDFTP_EXTRA can be used to pass many arguments to
-globus-url-copy
-http://toolkit.globus.org/toolkit/docs/3.2/gridftp/user/globusurlcopy.html\
 \* note that IFDH_XROOTD_EXTRA can be used to pass many arguments to
 xrootd/xrdcp actions https://linux.die.net/man/1/xrdcp\
 \* full environment variables here: \[\[Environment Variable
@@ -54,7 +48,7 @@ add output file to set
 
 -   **ifdh** **copyBackOutput** *dest_dir*
 
-copy output file set to destination with cpn or srmcp
+copy output file set to destination with gfal-cp or xrdcp
 
 -   **ifdh** **log** *args*
 

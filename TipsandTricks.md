@@ -116,14 +116,9 @@ currently pass values with equals\
 and greater than signs through jobsub_submit\'s -e argument reliably.
 
 Similarly, you can use IFDH_STAGE_VIA to stage output destined for
-BlueArc via DCache, so as not to\
-overload the gridftp servers serving BlueArc from remote sites.
+storage servers
 
-       IFDH_STAGE_VIA=gsiftp://fndca1.fnal.gov/pnfs/fnal.gov/usr/$EXPERIMENT/scratch/users/$USER
-
-NOTE that for older versions of ifdh, you need to be sure to
-
-       ifdh mkdir gsiftp://fndca1.fnal.gov/pnfs/fnal.gov/usr/$EXPERIMENT/scratch/users/$USER/ifdh_stage
+       IFDH_STAGE_VIA=https://fndcadoor.fnal.gov/pnfs/fnal.gov/usr/$EXPERIMENT/scratch/users/$USER
 
 \
 (i.e. whatever you set IFDH_STAGE_VIA to point to plus "/ifdh_stage") if

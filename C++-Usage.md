@@ -24,13 +24,13 @@ value that says what went wrong.
 -   ifdhp-\>set_base_uri( *baseuri* )
     -   set the base uri (if it wasn\'t given to the constructor, etc.)
 -   ifdhp-\>cp( *src, dest*)
-    -   general file copy using cpn or srmcp
+    -   general file copy using gfal-cp or xrdcp
 -   ifdhp-\>fetchInput( *src_uri* )
     -   get input file to local scratch, return scratch location
 -   ifdhp-\>addOutputFile( *filename* )
     -   add output file to set
 -   ifdhp-\>copyBackOutput( *dest_dir*)
-    -   copy output file set to destination with cpn or srmcp
+    -   copy output file set to destination with gfal-copy or xrdcp
 -   ifdhp-\>log( *message*)
     -   logging
 -   ifdhp-\>enterState( *state* )

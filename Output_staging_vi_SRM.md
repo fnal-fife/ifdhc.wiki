@@ -8,10 +8,8 @@ utter rubbish in the near future. You have been warned.
 
 Currently, our IF jobs at Fermilab use our SAM-Web data handling system
 effectively for obtaining input files.\
-However, for output files, we are not so advanced, and the tools we are
-using (CPN locking, gridftp)\
-are not well suited to jobs running at remote sites, due to the
-potential for flooding gridftp servers.\
+However, for output files, we are not so advanced, and the tools we have
+potential for flooding storage servers.\
 This wiki page disucusses some possible solutions.
 
 ## The Current State

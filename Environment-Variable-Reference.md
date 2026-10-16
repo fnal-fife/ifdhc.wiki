@@ -16,7 +16,6 @@ what they do:
     \[\[State Directory\]\] if TMPDIR isn\'t set
 -   CONDOR_TMP: if set, used to guess experiment name (archaic
     jobsub_tools remnant)
--   CPN_DIR: where cpn lock script lives, if set
 -   EXPERIMENT: experiment name, overrides all other guesses
 -   GRID_USER: used for username for scp for D0-style transfers
 -   IFDH_BASE_URI: http URL for samweb server; corresponding https one
@@ -36,7 +35,7 @@ what they do:
     stderr
 -   IFDH_FIND_MATCHING_DEPTH: set to maximum directory depth to search
     for files, defaults to 10.
--   IFDH_FORCE: force a particular transfer method (i.e. gridftp, srm,
+-   IFDH_FORCE: force a particular transfer method (i.e. srm, xrootd, https)
     etc.)
 -   IFDH_GRIDFTP_EXTRA: extra arguments to pass to globus-url-copy
 -   IFDH_GS_EXTRA:Google storage copy extra flags

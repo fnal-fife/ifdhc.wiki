@@ -19,9 +19,6 @@ jobsub -e IFDH_STAGE_VIA ...\
 
 Note that any ifhc that comes along with IFDH_STAGE_VIA set will try to
 run the copyback script to stage the data back to Fermilab.\
-Note also that IFDH_STAGE_VIA is not curently compatable with gridftp
-specific url usage --- only unlabelled, srm:, and file: locations are
-currently supported.
 
 If you are submitting to a site that doesn\'t have a local SRM storage
 element, you can specify a specific one, rather than telling it to look

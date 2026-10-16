@@ -5,7 +5,7 @@
 Provide a layer for IF experimenters to use for data handling, so that\
 we can
 
--   make local vs. remote usage (i.e. CPN vs SRMcp) transparent
+-   make local vs. remote usage transparent
 -   add logging
 -   change usage as needed
 -   document how we recommend they do things

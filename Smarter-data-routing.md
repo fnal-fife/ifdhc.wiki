@@ -8,10 +8,6 @@ the front); to wit:
 -   if the path, or the directory part of the path, can be looked up
     with statfs() and\
     statfs() doesn\'t say it\'s NFS, it\'s local.
--   Otherwise, we assume it\'s on the Bluearc, and use per-experiment
-    gridftp servers, or\
-    srm: via our bestman server, to reach it.
--   always takes a CPN lock out if the lock area is visible
 
 This does not really cover our overall categories quite properly. The
 behavior we Really Want\
@@ -20,11 +16,6 @@ is:
 -   shouldn\'t take CPN locks if not using NFS/gridftp to the BLuearc
 -   /pnfs areas will use the appropriate dcache srm: or (dccp or
     possibly NFS4) if local.
--   /{\$experiment,grid}/{data,data2,app,prod,fermiapp}/user areas use
-    per-experiment gridftp on output to get\
-    proper ownership, even if visible via nfs
--   /{\$experiment,grid}/{data,data2,app,prod,fermiapp}/ areas otherwise
-    use srm if offsite or cpn if onsite.
 -   other paths are assumed local
 -   at some remote sites, we should stage data through a local SRM, but
     not others.

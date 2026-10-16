@@ -114,7 +114,6 @@ ifdhc_config version to UPS
     ...\
     informational: installed cigetcert v1_18_1.\
     informational: installed kx509 v3_1\_1.\
-    informational: installed cpn v1.7.\
     informational: installed ifdhc_config v2_4\_5.\
     informational: installed ifdhc v2_6\_1.\
     WARNING: product cigetcertlibs not in local dependency list\
@@ -123,7 +122,6 @@ ifdhc_config version to UPS
     v1_18_1 -z /nashome/d/dbox/ifdhc_release/ifdhc/local_ups/db\
     ups declare -f NULL -q "" -g current kx509 v3_1\_1 -z
     /nashome/d/dbox/ifdhc_release/ifdhc/local_ups/db\
-    ups declare -f NULL -q "" -g current cpn v1.7 -z
     /nashome/d/dbox/ifdhc_release/ifdhc/local_ups/db\
     ups declare -f NULL -q "" -g current ifdhc_config v2_4\_5 -z
     /nashome/d/dbox/ifdhc_release/ifdhc/local_ups/db\
@@ -131,7 +129,6 @@ ifdhc_config version to UPS
     \[dbox\@mu2egpvm01 local_ups\]\$ ups list -aK+\
     "cigetcert" "v1_18_1" "Linux64bit+3.10-2.17" "" ""\
     "cigetcertlibs" "v1_1" "Linux64bit+3.10-2.17" "" ""\
-    "cpn" "v1.7" "NULL" "" ""\
     "ifdhc" "v2_6\_1" "Linux64bit+2.6-2.12" "" ""\
     "ifdhc_config" "v2_4\_5" "NULL" "" ""\
     "kx509" "v3_1\_1" "NULL" "" ""\

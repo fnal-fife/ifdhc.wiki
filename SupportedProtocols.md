@@ -12,22 +12,6 @@ the full URL for a given endpoint using that protocol, as this leaves
 your scripts open to being given other endpoints later that you may have
 not planned for initially.
 
-### expgridftp
-
-This is a ---force=option that isn\'t a protocol, rather it specified
-both the gsiftp: protocol and using special per-experiment GridFTP
-servers for access to BlueArc to get different file permissions mapping.
-Now that we are running improved GUMS and have appropriate
-role/experimenter based mappings, this is no longer needed, and is
-basically an alias for gridftp/gsiftp.
-
-### gsiftp: GridFTP
-
-This is the workhorse protocol preferred for most tasks in the current
-systems. It is an X509/Grid Proxy authenticated FTP service, which ifdh
-currently supports using globus-url-copy for file transfers, and uberftp
-for other operations (directory listings, chmod, mkdir, etc.) from the
-osg-client bundle.
 
 ### srm:
 

@@ -36,7 +36,6 @@ Source is included in the ups products or you can download it from here on GitHu
   WIKI                     Product                                                              
   \[\[ifdh-art:            ART\]\]                  IFDH interface to ART                       
   \[\[ifdh commands        IFDHC\]\]                IFDH CP command reference \[\[New ifdh cp   *old* \]\]
-  \[\[ifdhcpn:             CPN\]\]                  CPN regulation of Bluearc access            
   \[\[ifdhcp-itil-ci\]\]   CI for ITIL management                                               
   ------------------------ ------------------------ ------------------------------------------- ------------
 

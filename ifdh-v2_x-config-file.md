@@ -33,10 +33,10 @@ picking protocols, and building protocol appropriate paths by putting
 prefixes back on. So for example `/pnfs/nova/foo.txt` would be matched
 against a `[prefix /pnfs]` entry which tells it this should map to
 `[location dcache_stken]` which supports multiple protocols; ifdh will
-pick one, (in this case, say "gsiftp:") , and find that it should pull
+pick one, (in this case, say "https:") , and find that it should pull
 the `/pnfs/` off the front and put
-`gsiftp://fndca1.fnal.gov/pnfs/fnal.gov/usr/` on the front and then look
-in the `[protocol gsiftp:]` section to find out he actual copy, ls, etc.
+`https://fndca1.fnal.gov/pnfs/fnal.gov/usr/` on the front and then look
+in the `[protocol https:]` section to find out he actual copy, ls, etc.
 command to use.
 
 ## Types of stanzas
@@ -109,8 +109,6 @@ For each location zzz referred to in a `[prefix ...]` stanza, we need an
 
 -   `protocols=` list of protocols by which this location can be
     reached.
--   `need_cpn_lock=` flag (1 or 0) saying whether we need a CPN lock to
-    use this location
 -   `prefix_proto=` for each of the protocols in our `protocols=` list,
     we need a prefix (which may be blank) to stitch on the front when
     reaching items in this location via that protocol
@@ -151,13 +149,13 @@ manpage for more details.
 ## A simple example configuration
 
 Lets say we only have three places to worry about, Fermilab DCache, and
-BNL\'s DCache, and we only want to talk to them over gridftp. You could
+BNL\'s DCache, and we only want to talk to them over https. You could
 setup a configuration that knows about 3 prefixes,
 
     [general]
     conditionals=
     prefixes=/pnfs/fnal.gov /pnfs/usatlas.bnl.gov /
-    protocols=file: gsiftp:
+    protocols=file: https:
 
     [experiment_vo]
     numrules=5
@@ -188,44 +186,43 @@ setup a configuration that knows about 3 prefixes,
 It would then go on to define those locations:
 
     [location dcache_stken]
-    protocols=gsiftp:
+    protocols=https:
     prefix_file=
-    prefix_gsiftp=gsiftp://fndca1.fnal.gov:2811/
+    prefix_gsiftp=https://fndca1.fnal.gov:2811/
 
     [location dcache_bnl]
-    protocols=gsiftp:
+    protocols=https:
     prefix_file=
-    prefix_gsiftp=gsiftp://dcgftp.usatlas.bnl.gov:2811/
+    prefix_gsiftp=https://dcgftp.usatlas.bnl.gov:2811/
 
     [location local_fs]
     protocols=file:
     prefix_file=
 
 And finally we would say how we get things done when doing file: and
-gsiftp: operations
+https: operations
 
-    [protocol gsiftp:]
+    protocol https:]
+    strip_file_prefix=1
     need_proxy=1
-    extra_env=IFDH_GRIDFTP_EXTRA
-    extra_env2=IFDH_GSIFTP_EXTRA
-    strip_file_prefix=0
-    cp_cmd=globus-url-copy -rst-retries 1 -gridftp2 -nodcau -restart -stall-timeout 
-    14400 %(extra)s %(src)s %(dst)s
-    cp_r_cmd=globus-url-copy -cd -rst-retries 1 -gridftp2 -nodcau -restart -stall-ti
-    meout 14400 -r %(extra)s %(src)s/ %(dst)s/
-    lss_cmd=uberftp -ls %(src)s
+    extra_env=IFDH_HTTPS_EXTRA
+    extra_env_2=IFDH_CURL_EXTRA
+    cp_cmd=www_cp.sh %(extra)s %(src)s %(dst)s
+    cp_r_cmd=unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH GFAL_PLUGIN_DIR GFAL_CONFIG_DIR; [ -s ${BEARER_TOKEN_FILE:-/dev/null} ] && export BEARER_TOKEN=`cat ${BEARER_TOKEN_FILE}`;  gfal-copy -t 14400 -r %(extra)s %(src)s %(dst)s
+    lss_cmd_lists_dir=0
     lss_skip=0
     lss_size_last=0
     lss_dir_last=0
-    lss_re1 = ([-dl])[-rwxs]{9}\s*[a-zA-Z0-9_]*\s*[a-zA-Z0-9]*\s*[a-zA-Z0-9_]*\s*([0-9]*)\s[A-Z].{11}\s*(_*)([^/]*)$
-    lss_re2 = ([-dl])[-rwxs]{9}\s*[a-zA-Z0-9_]*\s*[a-zA-Z0-9_]*\s*[a-zA-Z0-9_]*\s*([0-9]*)\s*[A-Z].{11}\s*(/.*/)([^/]*)$
-    ll_cmd=uberftp -ls %(src)s
-    mv_cmd=dst="%(dst)s";  uberftp -rename %(src)s /${dst\#*://*/}
-    chmod_cmd=uberftp -chmod %(mode)s  %(src)s
-    mkdir_cmd=uberftp -mkdir  %(src)s
-    rm_cmd=uberftp -rm  %(src)s
-    rmdir_cmd=uberftp -rmdir  %(src)s
-
+    lss_cmd=www_cp.sh --ll %(src)s
+    lss_re1 = \s*([-dl])[-rwxst]{9}\s*[0-9]*\s*[0-9]*\s*[0-9]*\s*([0-9]*)\s.{13}(.*/)([^    ]*)\s*
+    lss_re2 = \s*([-dl])[-rwxst]{9}\s*[0-9]*\s*[0-9]*\s*[0-9]*\s*([0-9]*)\s.{13}()([^       ]*)\s*
+    ll_cmd=www_cp.sh --ll %(src)s
+    mv_cmd=   unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH GFAL_PLUGIN_DIR GFAL_CONFIG_DIR; [ -s ${BEARER_TOKEN_FILE:-/dev/null} ] && export BEARER_TOKEN=`cat ${BEARER_TOKEN_FILE}`; gfal-rename %(src)s %(dst)s
+    chmod_cmd=/bin/true %(src)s
+    mkdir_cmd=unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH GFAL_PLUGIN_DIR GFAL_CONFIG_DIR; [ -s ${BEARER_TOKEN_FILE:-/dev/null} ] && export BEARER_TOKEN=`cat ${BEARER_TOKEN_FILE}`; gfal-mkdir %(src)s
+    rm_cmd=   unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH GFAL_PLUGIN_DIR GFAL_CONFIG_DIR; [ -s ${BEARER_TOKEN_FILE:-/dev/null} ] && export BEARER_TOKEN=`cat ${BEARER_TOKEN_FILE}`; gfal-rm %(src)s
+    rmdir_cmd=unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH GFAL_PLUGIN_DIR GFAL_CONFIG_DIR; [ -s ${BEARER_TOKEN_FILE:-/dev/null} ] && export BEARER_TOKEN=`cat ${BEARER_TOKEN_FILE}`; gfal-rm -r %(src)s
+    pin_cmd=  unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH; srm-bring-online --lifetime=%(secs)s %(src)s
 
     [protocol file:]
     strip_file_prefix=1
